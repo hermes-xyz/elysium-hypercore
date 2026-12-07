@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  solidity:
+    name: forge build + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Install dependencies (pinned, no submodules)
+        run: ./script/install-deps.sh
+
+      - name: Format
+        run: forge fmt --check
+
+      - name: Build
+        run: forge build --sizes
+
+      # Unit tests, the conformance suite against mocks and the golden vectors. The live conformance tests
+      # (RemoteConformance) and the fork test skip themselves: no RPC is configured here.
+      - name: Test
+        run: forge test
+        env:
+          FOUNDRY_PROFILE: ci
+
+  pusher:
+    name: pusher typecheck + unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: script/pusher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: script/pusher/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
