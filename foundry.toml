@@ -1,0 +1,37 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+remappings = ["forge-std/=lib/forge-std/src/"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 10_000
+# The golden test vectors are read from disk by test/conformance/GoldenVectors.t.sol.
+fs_permissions = [{ access = "read", path = "./test/conformance/vectors" }]
+
+[profile.default.fuzz]
+runs = 512
+
+# Recording the golden vectors writes to the vectors directory: FOUNDRY_PROFILE=record (see docs/CONFORMANCE.md).
+[profile.record]
+fs_permissions = [{ access = "read-write", path = "./test/conformance/vectors" }]
+
+[profile.ci]
+verbosity = 2
+
+[profile.ci.fuzz]
+runs = 2048
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = false
+int_types = "long"
+quote_style = "double"
+number_underscore = "thousands"
+
+[lint]
+lint_on_build = false

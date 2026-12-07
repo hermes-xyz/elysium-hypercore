@@ -1,0 +1,22 @@
+# Foundry
+/out/
+/cache/
+/broadcast/
+# forge-std is installed by script/install-deps.sh (pinned tag), not vendored
+/lib/
+
+# Node (script/pusher)
+node_modules/
+dist/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.key
+keystore/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
