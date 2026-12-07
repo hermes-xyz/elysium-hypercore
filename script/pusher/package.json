@@ -1,0 +1,23 @@
+{
+  "name": "elysium-hypercore-pusher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference pusher for HyperCoreBeacon (HyperEVM) -> HyperCoreRelay (Elysium)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx --env-file-if-exists=.env src/pusher.ts",
+    "once": "tsx --env-file-if-exists=.env src/pusher.ts --once",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "e2e": "tsx src/e2e-anvil.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
